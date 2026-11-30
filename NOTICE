@@ -1,0 +1,21 @@
+Meslo Glow
+Copyright 2026 Jonah (alibi85)
+
+This font family is a derivative work modified from Meslo LG v1.2.1
+(https://github.com/andreberg/Meslo-Font), Copyright 2009, 2010, 2013 André Berg,
+which is derived from Apple Menlo (Copyright 2009 Apple Inc.), DejaVu
+(Copyright 2006 Tavmjong Bah), and Bitstream Vera (Copyright 2003 Bitstream, Inc.).
+
+Modifications made in Meslo Glow:
+- Renamed the font family to "Meslo Glow" with dedicated macOS CoreText weight
+  slots (400, 455, 460, 465, 470, 475, 490, 700).
+- Added optical neon glow grayscale-mask PNG strikes (`sbix` table) at
+  24, 26, 28, 30, 32, 36, and 48 ppem across seven glow faces (Shimmer,
+  Shimmer Italic, Subtle, Subtle Italic, Balanced, Strong, Widest) while
+  retaining all Meslo LG vector glyph outlines.
+- Added OpenType `GSUB` contextual alternates (`calt`) in MesloGlow-SQL
+  (weight 455) to interpolate and bold whole-word SQL keywords inside
+  string literals.
+- Removed legacy AAT/hinting tables (`morx`, `feat`, `hdmx`, `LTSH`, `VDMX`,
+  `FFTM`, `DSIG`, `meta`) and orphaned AAT name records; normalized `gasp`
+  to version 1.
