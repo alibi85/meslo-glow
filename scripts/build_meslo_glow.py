@@ -109,23 +109,95 @@ PAINTED_MOAT_K = 2.25
 PAINTED_MOAT_ALPHA = 0.90
 
 # ShimmerBlue alternate glyph style for GSUB calt modifier swaps.
-MOD_ALT_STYLE = (0.055, 1.80, 0.190, 0.380, "#55A2FF", "#4299FF")
+MOD_ALT_STYLE = (0.055, 1.80, 0.190, 0.295, "#55A2FF", "#4299FF")
 
+# Tighter-radius peak-matched halo geometry + Zed v1.32 two-tone RGBA colors, painted #141A28 diff moat, and modifier swaps.
 # (filename, subfamily, ps_name, weight, is_italic, moat_r, moat_k, outer_r, outer_gain, pad_u, core_hex, halo_hex, mod_keywords)
 GLOW_SPECS = [
-    ("MesloGlow-StrongPinkDecl.ttf",     "Strong Pink Decl",     "MesloGlow-StrongPinkDecl",     450, False, 0.080, 2.65, 0.335, 1.280, 3000, "#FF83A8", "#FF627B", DECL_MODIFIER_KEYWORDS),
-    ("MesloGlow-ShimmerBlue.ttf",        "Shimmer Blue",         "MesloGlow-ShimmerBlue",        460, False, 0.055, 1.80, 0.190, 0.380, 1650, "#55A2FF", "#4299FF", ()),
-    ("MesloGlow-ShimmerRedItalic.ttf",   "Shimmer Red Italic",   "MesloGlow-ShimmerRedItalic",   460, True,  0.055, 1.80, 0.190, 0.380, 1650, "#FF5266", "#FF3745", ()),
-    ("MesloGlow-SubtleYellow.ttf",       "Subtle Yellow",        "MesloGlow-SubtleYellow",       465, False, 0.065, 2.60, 0.255, 0.740, 2600, "#FEF998", "#FFEB6D", ()),
-    ("MesloGlow-SubtleYellowItalic.ttf", "Subtle Yellow Italic", "MesloGlow-SubtleYellowItalic", 465, True,  0.065, 2.60, 0.255, 0.740, 2600, "#FEF998", "#FFEB6D", ()),
-    ("MesloGlow-BalancedAmber.ttf",      "Balanced Amber",       "MesloGlow-BalancedAmber",      470, False, 0.075, 2.80, 0.295, 0.980, 2800, "#FFD088", "#FFB85F", ()),
-    ("MesloGlow-SubtleRedItalic.ttf",    "Subtle Red Italic",    "MesloGlow-SubtleRedItalic",    470, True,  0.065, 2.60, 0.255, 0.740, 2600, "#FF5266", "#FF3745", ()),
-    ("MesloGlow-StrongPink.ttf",         "Strong Pink",          "MesloGlow-StrongPink",         475, False, 0.080, 2.65, 0.335, 1.280, 3000, "#FF83A8", "#FF627B", MODIFIER_KEYWORDS),
-    ("MesloGlow-StrongRed.ttf",          "Strong Red",           "MesloGlow-StrongRed",          480, False, 0.080, 2.65, 0.335, 1.280, 3000, "#FF5266", "#FF3745", ()),
-    ("MesloGlow-StrongCoral.ttf",        "Strong Coral",         "MesloGlow-StrongCoral",        485, False, 0.080, 2.65, 0.335, 1.280, 3000, "#FF876D", "#FF664A", ()),
-    ("MesloGlow-StrongYellow.ttf",       "Strong Yellow",        "MesloGlow-StrongYellow",       490, False, 0.080, 2.65, 0.335, 1.280, 3000, "#FEF998", "#FFEB6D", ()),
-    ("MesloGlow-WidestTeal.ttf",         "Widest Teal",          "MesloGlow-WidestTeal",         495, False, 0.075, 2.25, 0.350, 1.450, 3600, "#72E7CC", "#65FFBC", ()),
+    ("MesloGlow-StrongPinkDecl.ttf",     "Strong Pink Decl",     "MesloGlow-StrongPinkDecl",     450, False, 0.080, 2.65, 0.335, 0.730, 3000, "#FF83A8", "#FF627B", DECL_MODIFIER_KEYWORDS),
+    ("MesloGlow-ShimmerBlue.ttf",        "Shimmer Blue",         "MesloGlow-ShimmerBlue",        460, False, 0.055, 1.80, 0.190, 0.295, 1650, "#55A2FF", "#4299FF", ()),
+    ("MesloGlow-ShimmerRedItalic.ttf",   "Shimmer Red Italic",   "MesloGlow-ShimmerRedItalic",   460, True,  0.055, 1.80, 0.190, 0.295, 1650, "#FF5266", "#FF3745", ()),
+    ("MesloGlow-SubtleYellow.ttf",       "Subtle Yellow",        "MesloGlow-SubtleYellow",       465, False, 0.065, 2.60, 0.255, 0.435, 2600, "#FEF998", "#FFEB6D", ()),
+    ("MesloGlow-SubtleYellowItalic.ttf", "Subtle Yellow Italic", "MesloGlow-SubtleYellowItalic", 465, True,  0.065, 2.60, 0.255, 0.435, 2600, "#FEF998", "#FFEB6D", ()),
+    ("MesloGlow-BalancedAmber.ttf",      "Balanced Amber",       "MesloGlow-BalancedAmber",      470, False, 0.075, 2.80, 0.295, 0.575, 2800, "#FFD088", "#FFB85F", ()),
+    ("MesloGlow-SubtleRedItalic.ttf",    "Subtle Red Italic",    "MesloGlow-SubtleRedItalic",    470, True,  0.065, 2.60, 0.255, 0.435, 2600, "#FF5266", "#FF3745", ()),
+    ("MesloGlow-StrongPink.ttf",         "Strong Pink",          "MesloGlow-StrongPink",         475, False, 0.080, 2.65, 0.335, 0.730, 3000, "#FF83A8", "#FF627B", MODIFIER_KEYWORDS),
+    ("MesloGlow-StrongRed.ttf",          "Strong Red",           "MesloGlow-StrongRed",          480, False, 0.080, 2.65, 0.335, 0.730, 3000, "#FF5266", "#FF3745", ()),
+    ("MesloGlow-StrongCoral.ttf",        "Strong Coral",         "MesloGlow-StrongCoral",        485, False, 0.080, 2.65, 0.335, 0.730, 3000, "#FF876D", "#FF664A", ()),
+    ("MesloGlow-StrongYellow.ttf",       "Strong Yellow",        "MesloGlow-StrongYellow",       490, False, 0.080, 2.65, 0.335, 0.730, 3000, "#FEF998", "#FFEB6D", ()),
+    ("MesloGlow-WidestTeal.ttf",         "Widest Teal",          "MesloGlow-WidestTeal",         495, False, 0.075, 2.25, 0.350, 1.045, 3600, "#72E7CC", "#65FFBC", ()),
 ]
+
+
+
+# Hard readability invariant ceilings at 24ppem (12pt @2x Retina).
+# Prevents tightening `outer_r` without scaling `outer_gain` from silently spiking halo brightness.
+# Keys are tier prefixes matching GLOW_SPECS subfamily names -> (max_single_glyph_peak, max_dense_word_peak, min_moat_k).
+HALO_PEAK_CEILINGS = {
+    "Shimmer":  (0.080, 0.100, 1.70),
+    "Subtle":   (0.085, 0.125, 2.40),
+    "Balanced": (0.088, 0.140, 2.50),
+    "Strong":   (0.092, 0.155, 2.40),
+    "Widest":   (0.130, 0.225, 2.00),
+}
+
+
+def verify_halo_invariants(src_reg: pathlib.Path) -> None:
+    """Fail fast if any glow tier exceeds single-glyph or dense-word ('CASE') halo alpha ceilings."""
+    from PIL import ImageDraw, ImageFont
+
+    if PAINTED_MOAT_ALPHA < 0.85:
+        raise ValueError(f"PAINTED_MOAT_ALPHA={PAINTED_MOAT_ALPHA} fell below 0.85 readability floor")
+
+    ppem = 24
+    font = ImageFont.truetype(str(src_reg), ppem)
+
+    def raster(text: str, w: int) -> np.ndarray:
+        im = Image.new("L", (w, 80), 0)
+        ImageDraw.Draw(im).text((32, 26), text, font=font, fill=255)
+        return np.asarray(im, dtype=np.float32) / 255.0
+
+    core_single = raster("E", 80)
+    core_word = raster("CASE", 160)
+
+    def measure_peak(core: np.ndarray, mr: float, mk: float, or_: float, og: float) -> float:
+        cloud = np.clip(gaussian_filter(core, sigma=ppem * or_, mode="constant", cval=0.0) * og, 0.0, 1.0)
+        moat = np.clip(gaussian_filter(core, sigma=ppem * mr, mode="constant", cval=0.0) * mk, 0.0, 1.0)
+        halo = cloud * (1.0 - moat)
+        return float(halo[core < 0.05].max())
+
+    checked = set()
+    failures = []
+    for spec in GLOW_SPECS:
+        subfam, mr, mk, or_, og = spec[1], spec[5], spec[6], spec[7], spec[8]
+        tier = subfam.split()[0]
+        if tier in checked:
+            continue
+        checked.add(tier)
+        max_single, max_word, min_mk = HALO_PEAK_CEILINGS[tier]
+        p_single = measure_peak(core_single, mr, mk, or_, og)
+        p_word = measure_peak(core_word, mr, mk, or_, og)
+        if mk < min_mk:
+            failures.append(f"{tier}: moat_k={mk:.2f} < {min_mk:.2f}")
+        if p_single > max_single:
+            failures.append(f"{tier}: single-glyph peak={p_single:.3f} > ceiling {max_single:.3f}")
+        if p_word > max_word:
+            failures.append(f"{tier}: dense-word ('CASE') peak={p_word:.3f} > ceiling {max_word:.3f}")
+        print(
+            f"Invariant OK {tier:9s}: moat_k={mk:.2f} (>={min_mk:.2f}) | "
+            f"single={p_single:.3f} (<={max_single:.3f}) | word={p_word:.3f} (<={max_word:.3f})"
+        )
+
+    # Also verify MOD_ALT_STYLE stays within Shimmer ceiling
+    mmr, mmk, mor, mog = MOD_ALT_STYLE[:4]
+    max_s, max_w, min_mk = HALO_PEAK_CEILINGS["Shimmer"]
+    ms = measure_peak(core_single, mmr, mmk, mor, mog)
+    mw = measure_peak(core_word, mmr, mmk, mor, mog)
+    if mmk < min_mk or ms > max_s or mw > max_w:
+        failures.append(f"MOD_ALT_STYLE: moat_k={mmk:.2f}, single={ms:.3f}, word={mw:.3f}")
+
+    if failures:
+        raise SystemExit("HALO INVARIANT GATE FAILED:\n  " + "\n  ".join(failures))
 
 
 def hex_to_rgb(h: str) -> tuple[int, int, int]:
@@ -633,15 +705,23 @@ def resolve_src_font(src_dir: pathlib.Path, suffix: str) -> pathlib.Path:
 
 
 def main():
-    if len(sys.argv) != 3:
-        print("Usage: build_meslo_glow.py <src_meslo_dir> <out_fonts_dir>")
+    check_only = "--check-only" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--check-only"]
+    if check_only:
+        src_dir = pathlib.Path(args[0]).resolve() if args else (pathlib.Path(__file__).resolve().parent.parent / "fonts")
+        verify_halo_invariants(resolve_src_font(src_dir, "Regular"))
+        return
+
+    if len(args) != 2:
+        print("Usage: build_meslo_glow.py [--check-only] <src_meslo_dir> <out_fonts_dir>")
         sys.exit(1)
 
-    src_dir = pathlib.Path(sys.argv[1]).resolve()
-    out_dir = pathlib.Path(sys.argv[2]).resolve()
+    src_dir = pathlib.Path(args[0]).resolve()
+    out_dir = pathlib.Path(args[1]).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
     src_reg = resolve_src_font(src_dir, "Regular")
+    verify_halo_invariants(src_reg)
     src_it = resolve_src_font(src_dir, "Italic")
     src_bld = resolve_src_font(src_dir, "Bold")
     src_bi = resolve_src_font(src_dir, "BoldItalic")
